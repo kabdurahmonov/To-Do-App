@@ -1,0 +1,22 @@
+<form method="POST">
+    {%csrf_token%}
+    <input type="text" name="title", placeholder="Enter task" required>
+    <button type="submit">Add task</button>
+</form>
+
+<h1>To-do list app</h1>
+
+<ul>
+    {%for task in tasks%}
+    <li>
+        {{task.title}}
+        {%if task.completed%}
+             Completed
+        {%else%}
+            Not Completed
+            <a href="{%url 'complete' task.id%}">Mark Done</a>
+            {%endif%}
+            <a href="{%url 'delete' task.id%}">Delete</a>
+    </li>
+    {%endfor%}
+</ul>
